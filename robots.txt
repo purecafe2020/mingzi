@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://879879.xyz/sitemap.xml
 Sitemap: https://879879.xyz/v1/sitemap.xml

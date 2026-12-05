@@ -12,7 +12,7 @@ const TYPES = eval('(' + m[1] + ')');
 const outDir = path.join(BASE, 'types');
 if (!fs.existsSync(outDir)) fs.mkdirSync(outDir);
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-const DOMAIN = 'https://purecafe2020.github.io/mingzi';
+const DOMAIN = 'https://879879.xyz';
 
 function page(code, p) {
   const group = (p.group||'').split('—').pop().trim();
@@ -28,7 +28,7 @@ function page(code, p) {
 <div class="card"><p style="font-family:system-ui">${esc(p.desc)}</p></div>
 <div class="card"><h2 style="color:#d9b86f;font-size:18px">Your Chinese name, brewed by Luna</h2>
 <p style="font-family:system-ui">People of the ${code} type are drawn to names with meaning and real classical roots. Take the free test to discover your moon phase (${esc(p.ph)}) and get 3 Chinese names chosen for who you are — each with pinyin and a real source from the classics.</p></div>
-<a class="cta" href="${DOMAIN}/index.html">Find your Chinese name — free →</a>
+<a class="cta" href="${DOMAIN}/">Find your Chinese name — free →</a>
 <div class="card" style="font-family:system-ui;font-size:14px"><b>Other types:</b> ${Object.keys(TYPES).filter(k=>k!==code).map(k=>`<a href="${k}.html">${k}</a>`).join(' · ')}</div>
 </div></body></html>`;
 }
