@@ -49,9 +49,12 @@ Files:
 | `ja.html` | 日本語 (Japanese) |
 | `sample-card.html` | Moon card template (preview / high-res export) |
 
-> 📦 **Archived — the v1 site is still live.** The previous site (a first-name → Chinese-name
-> generator with ~500 SEO landing pages) is preserved under [`v1/`](v1/) and browsable as-is.
-> See [CHANGELOG.md](CHANGELOG.md) for the full version history.
+> 🌙 **Two doors, one studio.** Luna's Naming (this page) is the personality → moon phase →
+> Chinese name experience: 32 questions, a shareable moon card, names with classical sources.
+> Mingzi ([`/v1/`](v1/)) is the quick generator: type an English name, get a real Chinese name
+> with a classic surname and a meaningful given name. Both are live and free — come here for
+> the story, use the generator when you already have a name in mind. See
+> [CHANGELOG.md](CHANGELOG.md) for the version history.
 
 ---
 
