@@ -156,6 +156,14 @@
   .mc-god{font-family:var(--serif);font-size:11.5px;line-height:1.6;color:#e2e5f0;margin-top:8px}
   .mc-foot{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:space-between;
            padding:0 24px;font-size:9.5px;letter-spacing:1.5px;color:rgba(217,184,119,.7)}
+
+.wl-mini{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+.wl-mini input{flex:1;min-width:180px;padding:12px 14px;border-radius:24px;border:1px solid rgba(217,184,119,.35);background:rgba(255,255,255,.05);color:inherit;font-family:system-ui}
+.wl-mini .cta{margin:0}
+.card-waitlist{margin:22px auto 0;max-width:520px;padding:18px 20px;border:1px solid rgba(217,184,119,.22);border-radius:14px;background:rgba(255,255,255,.03);font-family:system-ui}
+.card-waitlist p{margin:0 0 6px;font-size:15px}
+.card-waitlist small{display:block;opacity:.6;font-size:12px;margin-top:6px}
+.pw .pnote{font-family:system-ui;font-size:14px;line-height:1.6;opacity:.8;margin:10px 0}
 </style>
 </head>
 <body>
@@ -300,14 +308,36 @@
       </div>
     </div>
     <button class="cta" onclick="savePNG()">⬇ Save card (PNG)</button>
+    <button class="cta ghost" onclick="shareCard()">↗ Share my moon card</button>
     <button class="cta ghost" onclick="toNaming()">Brew another name</button>
     <button class="cta ghost" onclick="restart()">Take the test again</button>
-    <p class="foot">If the download fails, a screenshot works too.</p>
+    <p class="foot" id="shareNote">If the download fails, a screenshot works too.</p>
+    <div class="card-waitlist">
+      <p>Want a print-ready card, the wallpaper version, and both other names?</p>
+      <form class="wl-mini" onsubmit="return subscribe(this, 'card-screen')" method="POST" action="https://formsubmit.co/purecafe2016@163.com">
+        <input type="hidden" name="_subject" value="Luna waitlist — moon card screen">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://879879.xyz/?subscribed=1">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Your email">
+        <button class="cta" type="submit">Email me when ready →</button>
+      </form>
+      <small>Free forever · no spam · we'll write once when the shop opens.</small>
+    </div>
   </section>
 
 </div>
 
 <script>
+if(new URLSearchParams(location.search).get('subscribed')==='1'){
+  document.addEventListener('DOMContentLoaded',function(){
+    var n=document.createElement('div');
+    n.style.cssText='position:fixed;top:0;left:0;right:0;background:#2c6e49;color:#fff;text-align:center;padding:10px;font:14px system-ui;z-index:9999';
+    n.textContent="You're on the list — we'll write when the shop opens.";
+    document.body.appendChild(n);
+    setTimeout(function(){n.remove();},6000);
+  });
+}
 /* ===== 32 questions ===== */
 const BANK={
  EI:[
@@ -539,35 +569,30 @@ function generate(){
 }
 function renderPaywall(){
   document.getElementById('pwArea').innerHTML=`
-    <div class="lock"><div class="blur">${altNames[0].n} · ${altNames[1].n}</div><div class="lockic">🔒</div></div>
+    <div class="lock"><div class="blur">${altNames[0].n} · ${altNames[1].n}</div><div class="lockic">✦</div></div>
     <div class="pw">
-      <h3>Unlock your moon card</h3>
-      <div class="price">${PRICE}</div>
-      <div class="pnote">One-time · no account needed</div>
-      <ul>
-        <li>All <b>3</b> name options (you're seeing 1)</li>
-        <li>Your <b>moon card</b> — name, signature &amp; source</li>
-        <li><b>High-res</b> PNG + printable PDF</li>
-        <li>Phone <b>wallpaper</b> version</li>
-      </ul>
-      <button class="cta" onclick="unlock()">Unlock — ${PRICE}</button>
-      <div class="demo">Demo build · payment not connected yet</div>
+      <h3>Two more names, on the way</h3>
+      <p class="pnote">Luna picked 3 names for you. The other two — and a print-ready version of your moon card — are coming soon. Leave your email and we'll send them the day they're ready.</p>
+      <form class="wl-mini" onsubmit="return subscribe(this, 'luna-naming')" method="POST" action="https://formsubmit.co/purecafe2016@163.com">
+        <input type="hidden" name="_subject" value="Luna waitlist — naming screen">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://879879.xyz/?subscribed=1">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Your email">
+        <button class="cta" type="submit">Send me the rest →</button>
+      </form>
+      <div class="demo">Free forever · no spam · one short letter on Chinese names, then the shop.</div>
     </div>`;
 }
-function unlock(){
-  unlocked=true;
-  document.getElementById('pwArea').innerHTML=`
-    <div class="nameopt">
-      <div class="nm">${altNames[0].n}</div>
-      <div class="py">${altNames[0].py} · ${altNames[0].m}</div>
-      <div class="src">${altNames[0].s}</div>
-    </div>
-    <div class="nameopt">
-      <div class="nm">${altNames[1].n}</div>
-      <div class="py">${altNames[1].py} · ${altNames[1].m}</div>
-      <div class="src">${altNames[1].s}</div>
-    </div>
-    <button class="cta" onclick="showCard(freeName)">Generate my moon card →</button>`;
+function subscribe(form, tag){
+  // 原生提交到 formsubmit.co，_next 跳回 ?subscribed=1 显示成功提示。
+  // tag 写入隐藏字段，区分来源（测评页 / 月相卡页）。
+  var src = form.querySelector('input[name=source]');
+  if(!src){ src = document.createElement('input'); src.type='hidden'; src.name='source'; form.appendChild(src); }
+  src.value = tag;
+  form.action = 'https://formsubmit.co/purecafe2016@163.com';
+  form.method = 'POST';
+  return true;
 }
 function showCard(p){
   const surname=SURNAMES[Math.floor(Math.random()*SURNAMES.length)];
@@ -582,6 +607,27 @@ function showCard(p){
   document.getElementById('cGod').textContent='“'+curType.god+'”';
   document.getElementById('cNo').textContent='No.'+String(Math.floor(Math.random()*9000+1000));
   show('cardScreen');
+}
+function shareCard(){
+  var name = document.getElementById('cName').textContent || '';
+  var py = document.getElementById('cPy').textContent || '';
+  var type = document.getElementById('cType').textContent || '';
+  var text = 'My Chinese name is ' + name + ' (' + py + ') — ' + type + '. Found it with Luna\'s Naming.';
+  var url = 'https://879879.xyz/';
+  var note = document.getElementById('shareNote');
+  if(navigator.share){
+    navigator.share({title:'My moon card', text:text, url:url}).catch(function(){});
+  } else if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text + ' ' + url).then(function(){
+      if(note) note.textContent = 'Copied to clipboard — paste it anywhere to share.';
+    }).catch(function(){ fallbackCopy(text + ' ' + url, note); });
+  } else { fallbackCopy(text + ' ' + url, note); }
+}
+function fallbackCopy(text, note){
+  var ta = document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); if(note) note.textContent='Copied to clipboard — paste it anywhere to share.'; }
+  catch(e){ if(note) note.textContent='Sharing is not supported in this browser — a screenshot works too.'; }
+  document.body.removeChild(ta);
 }
 function restart(){code=null;curType=null;unlocked=false;show('intro');}
 function savePNG(){
