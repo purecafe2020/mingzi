@@ -30,3 +30,8 @@ h1 .g{color:var(--gold)}
 .back{font-family:system-ui;font-size:13px;margin-bottom:20px;display:inline-block}
 footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-family:system-ui;font-size:12px;color:var(--muted);text-align:center}
 @media(max-width:600px){h1{font-size:26px}.post-card h2{font-size:18px}}
+
+.related{border-top:1px solid var(--line);margin-top:34px;padding-top:16px}
+.related .eyebrow{margin-bottom:6px}
+.related a{display:block;font-family:system-ui;font-size:14px;padding:4px 0;text-decoration:none}
+.related a:hover{text-decoration:underline}
